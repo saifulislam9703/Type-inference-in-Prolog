@@ -115,9 +115,3 @@ All branches must infer the same type. Bound variables are local to their branch
 | **Total** | | **68** |
 
 Includes both positive tests (expected type) and negative tests (`[fail]`) verifying that type errors are correctly rejected.
-
-## Key Design Notes
-
-- Parameter gvars from `gfLet` are retracted after the body is typed, preventing name leakage between function definitions.
-- Compound type names (`option(int)`, `tuple(int, float)`) act as their own type literals, consistent with how `int` and `float` do.
-- The `none` constructor uses an `atom/1` body guard to prevent an unbound return-type variable from accidentally unifying with `none` during type propagation.
